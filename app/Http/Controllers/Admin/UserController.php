@@ -5,6 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Admin\Expense;
+use App\Models\Admin\ExpenseCcategory;
+use App\Models\Admin\Income;
+use App\Models\Admin\IncomeCategory;
 use App\Models\Admin\Student;
 use App\Models\Admin\Courses;
 use Illuminate\Support\Facades\Session;
@@ -12,27 +16,40 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-        public function index()
+      public function index()
     {
         // ✅ Total Fees
         $totalFees = Student::sum('fee');
+
+        // ✅ Total Income
+        $totalIncome = Income::sum('amount');   
+
+        // ✅ Total Expense (optional if using)
+        $totalExpense = Expense::sum('amount');
+
+        // ✅ Net Profit Calculation
+        $netProfit = $totalIncome - $totalExpense;
 
         // ✅ Students Count Per Course (For Pie Chart)
         $courses = Courses::withCount('students')->get();
         $labels = $courses->pluck('course_name');
         $data = $courses->pluck('students_count');
 
-        // ✅ Pending Students (Example: status = pending)
+        // ✅ Pending Students
         $pendingStudents = Student::where('status', 'pending')->count();
 
-        // ✅ Return ALL variables in ONE return
+        // ✅ Return ALL variables
         return view('backend.pages.dashboard', compact(
             'totalFees',
+            'totalIncome',   // ✅ ADD THIS
+            'netProfit', 
+            'totalExpense',  // optional
             'labels',
             'data',
             'pendingStudents'
         ));
     }
+
 
 
     // ================= LOGIN PAGE =================

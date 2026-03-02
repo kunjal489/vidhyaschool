@@ -13,7 +13,10 @@ use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\AdminAuth;
 use App\Http\Controllers\Admin\DashboardController;
-
+use App\Http\Controllers\Admin\IncomeController;
+use App\Http\Controllers\Admin\ExpenseController;
+use App\Http\Controllers\Admin\IncomeCategoryController;
+use App\Http\Controllers\Admin\ExpenseCategoryController;
 
 // frontend 
 Route::get('/', function () {
@@ -116,7 +119,54 @@ Route::get('/dashboard', [UserController::class, 'index'])
         Route::get('/logout', [UserController::class, 'logout'])
             ->name('admin.logout');
    
+
+
+            
+         //income route   
+   Route::get('income', [IncomeController::class, 'index'])
+    ->name('income.index');
+
+Route::get('income/create', [IncomeController::class, 'create'])
+    ->name('income.create');
+
    
+
+    Route::get('/income/category', [IncomeCategoryController::class, 'index'])
+        ->name('income.category');
+
+    Route::post('/income/category/store', [IncomeCategoryController::class, 'store'])
+        ->name('income.category.store');
+
+    Route::delete('/income-category/delete/{id}', 
+    [IncomeCategoryController::class, 'destroy'])
+    ->name('income.category.delete');
+
+ Route::get('income-category', [IncomeCategoryController::class, 'index'])
+        ->name('income.category');
+
+Route::post('income/store', [IncomeController::class, 'store'])
+    ->name('income.store');
+
+    //expense route
+        Route::get('expense', [ExpenseController::class, 'index'])
+        ->name('expense.index');
+        
+       
+    Route::get('expense-category', [ExpenseCategoryController::class, 'index'])
+        ->name('expense.category');
+
+    Route::post('expense-category/store', [ExpenseCategoryController::class, 'store'])
+        ->name('expense.category.store');
+
+     Route::delete('/income-category/delete/{id}', 
+    [ExpenseCategoryController::class, 'destroy'])
+    ->name('income.category.delete');
+
+        Route::get('expense/create', [ExpenseController::class, 'create'])
+    ->name('expense.create');
+
+Route::post('expense/store', [ExpenseController::class, 'store'])
+    ->name('expense.store');
 });
 });
 

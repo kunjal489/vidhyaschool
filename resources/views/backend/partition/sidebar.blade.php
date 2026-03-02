@@ -97,6 +97,33 @@
         <span>Login</span>
     </a>
 </li>
+
+
+<li class="nav-item">
+    <a class="nav-link" href="{{ route('admin.income.index') }}">
+        <i class="fas fa-money-bill"></i>
+        <span>Income</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{{ route('admin.expense.index') }}">
+        <i class="fas fa-credit-card"></i>
+        <span>Expense</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{{ route('admin.income.category') }}">
+        <span>Income Categories</span>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{{ route('admin.expense.category') }}">
+        <span>Expense Categories</span>
+    </a>
+</li>
       
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
